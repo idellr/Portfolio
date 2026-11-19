@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Rocky Linux 9 security hardening lab assessed against the CIS Level 1 Server Benchmark using OpenSCAP.">
+  <title>Rocky Linux 9 Hardening Lab | Idell R.</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../index.html" aria-label="Idell R., home"><span class="brand-mark">IR</span><span>Idell R.</span></a>
+    <nav aria-label="Main navigation"><a href="../../index.html#projects">Projects</a><a href="../../index.html#labs">Labs</a><a href="../../index.html#contact">Contact</a></nav>
+  </header>
+  <main id="main">
+    <section class="case-hero">
+      <div class="case-hero-inner">
+        <a class="case-back" href="../../index.html#projects">← Back to portfolio</a>
+        <p class="eyebrow"><span class="status-dot"></span> LINUX SECURITY / COMPLIANCE LAB</p>
+        <h1>Rocky Linux 9<br><span>Security Hardening</span></h1>
+        <p class="case-lede">Assessed a Rocky Linux 9 server against the CIS Level 1 Server Benchmark, investigated configuration gaps, applied targeted remediations, and reviewed the system again with OpenSCAP.</p>
+        <div class="case-tags"><span>Rocky Linux 9</span><span>CIS Level 1 Server</span><span>OpenSCAP</span></div>
+      </div>
+      <div class="case-stamp"><span>PROJECT</span><b>01</b><span>DEFENSIVE<br>SECURITY</span></div>
+    </section>
+
+    <section class="case-facts" aria-label="Project details">
+      <div><span>ENVIRONMENT</span><b>Rocky Linux 9 lab server</b></div>
+      <div><span>ASSESSMENT</span><b>CIS Level 1 Server Benchmark</b></div>
+      <div><span>VALIDATION</span><b>OpenSCAP follow-up scan</b></div>
+      <div><span>FOCUS</span><b>Configuration hardening</b></div>
+    </section>
+
+    <div class="case-content">
+      <section class="case-section case-overview">
+        <div><p class="eyebrow">01 / OBJECTIVE</p><h2>Make the baseline measurable.</h2></div>
+        <div><p>The goal was to practice a repeatable hardening workflow: establish a benchmark baseline, understand why a control matters, make scoped configuration changes, and use a second assessment to check the result.</p><p>This was a controlled learning lab. The work emphasized understanding the impact of each change and checking that core system behavior remained appropriate.</p></div>
+      </section>
+
+      <section class="case-section">
+        <div class="case-section-heading"><p class="eyebrow">02 / APPROACH</p><h2>From assessment to validation</h2></div>
+        <div class="case-steps">
+          <article><span>01</span><div><h3>Establish a baseline</h3><p>Ran an OpenSCAP assessment against the selected CIS profile and used the findings to identify configuration areas for review.</p></div></article>
+          <article><span>02</span><div><h3>Review and prioritize</h3><p>Investigated the relevant controls and considered operational impact before changing authentication, services, filesystem options, cryptography, and logging.</p></div></article>
+          <article><span>03</span><div><h3>Apply targeted changes</h3><p>Made focused changes to the lab system, including account-control settings, unnecessary service exposure, temporary storage protections, and persistent logging.</p></div></article>
+          <article><span>04</span><div><h3>Reassess the system</h3><p>Ran a follow-up benchmark assessment to review the effect of the remediation work and identify controls needing additional attention.</p></div></article>
+        </div>
+      </section>
+
+      <section class="case-section case-controls">
+        <div class="case-section-heading"><p class="eyebrow">03 / CONTROL AREAS</p><h2>Where I focused</h2><p>Representative areas from the lab; each change was considered in the context of the system.</p></div>
+        <div class="control-grid">
+          <article><span class="control-index">A / AUTHENTICATION</span><h3>Account protections</h3><p>Reviewed PAM and authselect configuration for password history and account lockout behavior.</p><div class="control-tools">PAM <i>·</i> authselect <i>·</i> faillock</div></article>
+          <article><span class="control-index">B / CRYPTOGRAPHY</span><h3>System crypto policy</h3><p>Applied a crypto policy module to disable selected weaker algorithms and align system settings with the benchmark intent.</p><div class="control-tools">System-wide crypto policies</div></article>
+          <article><span class="control-index">C / FILESYSTEM</span><h3>Temporary storage</h3><p>Reviewed mount configuration for <code>/tmp</code> and restrictive options that reduce device, set-user-ID, and execution risks.</p><div class="control-tools">nodev <i>·</i> nosuid <i>·</i> noexec</div></article>
+          <article><span class="control-index">D / SERVICES</span><h3>Reduce exposed services</h3><p>Reviewed RPC and NFS-related services and sockets to determine whether they were required in the lab environment.</p><div class="control-tools">Service inventory <i>·</i> systemd</div></article>
+          <article><span class="control-index">E / LOGGING</span><h3>Persistent system logs</h3><p>Checked journald configuration and persistent journal storage to support continuity and later review of system events.</p><div class="control-tools">systemd-journald</div></article>
+          <article><span class="control-index">F / SCHEDULING</span><h3>Restrict cron access</h3><p>Reviewed scheduler access controls to limit who can create scheduled jobs on the system.</p><div class="control-tools">cron access controls</div></article>
+        </div>
+      </section>
+
+      <section class="case-outcome">
+        <div><p class="eyebrow">04 / OUTCOME</p><h2>A repeatable hardening workflow</h2></div>
+        <p>The lab completed a baseline-and-reassessment cycle and provided practical experience with Linux configuration, benchmark interpretation, targeted remediation, and validation. The write-up does not claim a specific score or pass rate; those should be added only alongside the corresponding scan evidence.</p>
+      </section>
+
+      <section class="case-section case-learning">
+        <div class="case-section-heading"><p class="eyebrow">05 / TAKEAWAYS</p><h2>What I learned</h2></div>
+        <div class="learning-grid"><article><b>Benchmark findings need context.</b><p>A control should be understood before it is changed, especially when it can affect access or service availability.</p></article><article><b>Small changes add up.</b><p>Authentication, service reduction, filesystem protections, and logging work together to improve a system's defensive posture.</p></article><article><b>Validation closes the loop.</b><p>A follow-up assessment makes it possible to review changes systematically and find items that still need investigation.</p></article></div>
+      </section>
+
+      <aside class="scope-note"><span>LAB SCOPE</span><p>This work was performed in a controlled lab environment. It describes learning and configuration review, not an audit or certification of a production system. Results depend on the selected benchmark profile and host configuration.</p></aside>
+    </div>
+  </main>
+  <footer><a class="brand" href="../../index.html"><span class="brand-mark">IR</span><span>Idell R.</span></a><p>Built with curiosity. Updated as I learn.</p><a class="back-top" href="#main">Back to top ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An independently built Suricata alert dashboard with a structured, authorized security assessment plan.">
+  <title>IPS Dashboard &amp; Security Assessment | Idell R.</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../index.html" aria-label="Idell R., home"><span class="brand-mark">IR</span><span>Idell R.</span></a>
+    <nav aria-label="Main navigation"><a href="../../index.html#projects">Projects</a><a href="../../index.html#labs">Labs</a><a href="../../index.html#contact">Contact</a></nav>
+  </header>
+  <main id="main">
+    <section class="dash-hero">
+      <div class="dash-hero-inner">
+        <a class="dash-back" href="../../index.html#projects">← Back to portfolio</a>
+        <p class="eyebrow"><span class="status-dot"></span> DETECTION ENGINEERING / SECURITY ASSESSMENT</p>
+        <h1>From alert stream<br>to <span>usable insight.</span></h1>
+        <p class="dash-lede">I built a local-first dashboard for Suricata alerts, then developed a bounded rules-of-engagement plan to assess the application, its data flow, and its AI-assisted analysis features.</p>
+        <div class="dash-tags"><span>Suricata</span><span>FastAPI</span><span>SQLite</span><span>WebSocket</span><span>Local AI</span></div>
+      </div>
+      <div class="dash-status"><span>ASSESSMENT STATUS</span><b>Planning</b><i>Authorization pending</i></div>
+    </section>
+
+    <section class="dash-facts" aria-label="Project overview">
+      <div><span>DATA SOURCE</span><b>Suricata eve.json</b></div>
+      <div><span>APPLICATION</span><b>FastAPI + WebSocket</b></div>
+      <div><span>STORAGE</span><b>SQLite</b></div>
+      <div><span>DEPLOYMENT</span><b>Local Fedora VM</b></div>
+    </section>
+
+    <div class="dash-content">
+      <section class="dash-section dash-overview">
+        <div><p class="eyebrow">01 / THE BUILD</p><h2>A focused view of IDS alerts.</h2></div>
+        <div><p>The dashboard tails Suricata's <code>eve.json</code> alert stream, stores alert events in SQLite, and presents current activity through a web interface with live updates. It also includes read-only API endpoints for a local AI assistant.</p><p>The application is designed to bind to the local host. Alert text is treated as untrusted input, and the AI endpoints are designed for analysis rather than system changes.</p></div>
+      </section>
+
+      <section class="dash-section">
+        <div class="dash-heading"><p class="eyebrow">02 / SYSTEM DESIGN</p><h2>Small components, clear boundaries</h2></div>
+        <div class="flow" aria-label="Data flow from Suricata to the dashboard and local AI endpoints">
+          <article><span class="flow-step">01 / COLLECT</span><b>Suricata</b><p>Writes structured security events</p></article><span class="flow-arrow" aria-hidden="true">→</span>
+          <article><span class="flow-step">02 / STORE</span><b>Collector + SQLite</b><p>Parses alerts and keeps timestamps normalized</p></article><span class="flow-arrow" aria-hidden="true">→</span>
+          <article><span class="flow-step">03 / PRESENT</span><b>FastAPI dashboard</b><p>Serves alert views and live browser updates</p></article><span class="flow-arrow" aria-hidden="true">→</span>
+          <article><span class="flow-step">04 / ANALYZE</span><b>Local AI endpoints</b><p>Read-only summaries from alert data</p></article>
+        </div>
+        <div class="design-notes"><div><span>01</span><p>Local binding limits network exposure by design.</p></div><div><span>02</span><p>AI endpoints expose read-only analysis functions.</p></div><div><span>03</span><p>Timestamp handling favors explicit conversion and visible errors over silent assumptions.</p></div></div>
+      </section>
+
+      <section class="dash-section dash-assessment">
+        <div class="dash-heading"><p class="eyebrow">03 / SECURITY ASSESSMENT</p><h2>Test the boundaries deliberately</h2><p>A written scope defines the system, allowed activities, limits, data handling, and stop conditions before active testing.</p></div>
+        <div class="assessment-grid">
+          <article><span class="assessment-icon">A</span><h3>Exposure &amp; access</h3><p>Review local-only binding, network reachability, routes, and access-control assumptions.</p></article>
+          <article><span class="assessment-icon">B</span><h3>Input handling</h3><p>Assess API parameters, WebSocket behavior, event parsing, malformed records, and untrusted alert text.</p></article>
+          <article><span class="assessment-icon">C</span><h3>AI safety boundaries</h3><p>Review prompt-injection resistance, data exposure, output handling, and the absence of write or blocking actions.</p></article>
+          <article><span class="assessment-icon">D</span><h3>Host configuration</h3><p>Review service permissions, listening sockets, file access, SELinux context, and dependency versions.</p></article>
+        </div>
+        <aside class="assessment-guardrail"><span>CONTROLLED SCOPE</span><p>The plan limits active testing to owner-controlled lab systems, uses test copies for potentially destructive data-path checks, sets rate limits, and defines conditions for stopping. No third-party systems or hosted services are in scope.</p></aside>
+      </section>
+
+      <section class="dash-outcome">
+        <div><p class="eyebrow">04 / CURRENT STATUS</p><h2>Build complete. Assessment not yet reported.</h2></div>
+        <p>The project documentation contains an assessment plan marked pending signatures. It does not yet provide a completed test report or verified findings. I’ll update this case study with redacted results and remediation evidence after authorization, testing, and review are complete.</p>
+      </section>
+
+      <section class="dash-section dash-learning">
+        <div class="dash-heading"><p class="eyebrow">05 / WHAT THIS PROJECT SHOWS</p><h2>Engineering with security in mind</h2></div>
+        <div class="dash-skills"><span>Detection engineering</span><span>FastAPI application development</span><span>Log ingestion and parsing</span><span>SQLite data handling</span><span>WebSocket updates</span><span>AI security planning</span><span>Rules of engagement</span><span>Privacy-aware evidence handling</span></div>
+      </section>
+      <p class="dash-note">Public summary intentionally omits target addresses, personal contact details, and test payloads. Assessment claims will be updated only when supported by the final report.</p>
+    </div>
+  </main>
+  <footer><a class="brand" href="../../index.html"><span class="brand-mark">IR</span><span>Idell R.</span></a><p>Built with curiosity. Updated as I learn.</p><a class="back-top" href="#main">Back to top ↑</a></footer>
+</body>
+</html>
