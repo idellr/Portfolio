@@ -1,4 +1,4 @@
-# Idell R. — Cybersecurity Portfolio
+# Reese Idell — Cybersecurity Portfolio
 
 A static portfolio website for GitHub Pages.
 
