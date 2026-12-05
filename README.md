@@ -28,7 +28,7 @@ The project site URL will be `https://idellr.github.io/Portfolio/`.
 
 1. Open **Settings → Pages** in the repository.
 2. Under **Build and deployment**, choose **GitHub Actions**.
-3. The included workflow deploys the site on pushes to `main`; select **GitHub Actions** as the Pages source if needed.
+3. Push the workflow changes to `main`, or run **Deploy portfolio to GitHub Pages** from the Actions tab. The workflow deploys `sites/src` on subsequent pushes to `main`.
 
 The site is plain HTML and CSS; no build step is required. Update files in `sites/src`, then push changes to `main`.
 
